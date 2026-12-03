@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  --bg-desk: #E5DDD0;           /* 溫潤亞麻牛皮桌面 */
+  --bg-paper: #FBF6EC;          /* 主內頁：暖調手工棉紙 */
+  --bg-card: #FCF8EF;           /* 內層卡紙：厚磅奶油美術紙 */
+  --bg-tab-inactive: #DDD2BF;   /* 未選中頁籤：燕麥牛皮紙 */
+  --ink-primary: #3A2B21;       /* 主字色：深焙濃縮咖啡棕 */
+  --ink-secondary: #746355;     /* 次要字色：復古拿鐵褐 */
+  --border-subtle: #D8CBB8;     /* 紙張裁切細線與壓紋邊框 */
+  --accent-terracotta: #B36243; /* 主強調色／紅印泥：焦糖磚紅 */
+  --accent-sage: #637462;       /* 次強調色／綠印泥：復古鼠尾草 */
+  --accent-gold: #BA8E5B;       /* 集滿徽章／特殊標記：焦糖金 */
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-desk);
+  color: var(--ink-primary);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Warm kraft linen tabletop texture */
+body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 240, 0.35), rgba(140, 118, 92, 0.08) 75%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 72, 54, 0.022) 0px,
+      rgba(92, 72, 54, 0.022) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 72, 54, 0.018) 0px,
+      rgba(92, 72, 54, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.font-serif-tc {
+  font-family: 'Noto Serif TC', Georgia, serif;
+}
+
+.font-sans-tc {
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Handmade cotton paper surface with subtle fiber grain */
+.paper-surface {
+  background-color: var(--bg-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 252, 245, 0.55) 0%, rgba(242, 232, 215, 0.35) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 248, 0.9),
+    inset -1px 0 0 rgba(160, 138, 112, 0.14),
+    0 10px 28px rgba(58, 43, 33, 0.12),
+    0 2px 6px rgba(58, 43, 33, 0.06);
+}
+
+/* Thick cotton cardstock for inner stamp cards & tickets */
+.cardstock {
+  background-color: var(--bg-card);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.04'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 10px rgba(58, 43, 33, 0.055),
+    0 1px 2px rgba(58, 43, 33, 0.04);
+}
+
+/* Vertical text for left index tabs */
+.vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.15em;
+}
+
+/* Protruding left index tab styles */
+.index-tab-inactive {
+  width: 38px;
+  background-color: var(--bg-tab-inactive);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='0.055'/%3E%3C/svg%3E");
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+  border-right: none;
+  box-shadow:
+    inset -5px 0 9px rgba(58, 43, 33, 0.10),
+    inset 0 1px 0 rgba(255, 250, 240, 0.45);
+  transition: width 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.index-tab-inactive:hover {
+  color: var(--ink-primary);
+  background-color: #E5DBC8;
+}
+
+.index-tab-active {
+  width: 44px;
+  background-color: var(--bg-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='ta'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ta)' opacity='0.055'/%3E%3C/svg%3E");
+  color: var(--ink-primary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-terracotta);
+  border-right: none;
+  margin-right: -1px;
+  z-index: 20;
+  box-shadow:
+    -4px 3px 10px rgba(58, 43, 33, 0.11),
+    inset 0 1px 0 rgba(255, 253, 248, 0.85);
+  transition: width 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+/* Ink stamp realistic slightly-absorbed feel */
+.stamp-ink {
+  mix-blend-mode: multiply;
+}
+
+/* Stamp ink drop animation */
+@keyframes stampDrop {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) rotate(var(--stamp-rot, 0deg));
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(var(--stamp-rot, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--stamp-rot, 0deg));
+  }
+}
+
+.animate-stamp-drop {
+  animation: stampDrop 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* USED stamp slam animation */
+@keyframes usedSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-18deg);
+  }
+  70% {
+    opacity: 0.95;
+    transform: scale(0.95) rotate(-13deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(-14deg);
+  }
+}
+
+.animate-used-slam {
+  animation: usedSlam 320ms cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+}
+
+/* Vintage thermal receipt paper & serrated edges */
+.receipt-paper {
+  background-color: #F4ECDC;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.receipt-serrated-top {
+  height: 10px;
+  background: linear-gradient(135deg, transparent 50%, #F4ECDC 50%) 0 0 / 12px 10px repeat-x,
+    linear-gradient(225deg, transparent 50%, #F4ECDC 50%) 0 0 / 12px 10px repeat-x;
+}
+
+.receipt-serrated-bottom {
+  height: 10px;
+  background: linear-gradient(315deg, transparent 50%, #F4ECDC 50%) 0 0 / 12px 10px repeat-x,
+    linear-gradient(45deg, transparent 50%, #F4ECDC 50%) 0 0 / 12px 10px repeat-x;
+}
+
+/* Subtle modal entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

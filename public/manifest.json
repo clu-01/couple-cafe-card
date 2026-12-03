@@ -1,0 +1,17 @@
+{
+  "name": "Maison de Nous — 情侶咖啡廳集點卡",
+  "short_name": "Maison de Nous",
+  "description": "專為兩人設計的私密咖啡廳互動集點卡與共同回憶手帳",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#E5DDD0",
+  "theme_color": "#E5DDD0",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
