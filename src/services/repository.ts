@@ -25,11 +25,13 @@ export interface IDataRepository {
     subtitle?: string,
     targetReward?: string
   ): Promise<void>;
+  deletePersonalCard(cardId: string): Promise<void>;
   claimPersonalCardReward(cardId: string): Promise<Voucher>;
   addPersonalStamp(
     stamp: Omit<PersonalStamp, 'id' | 'createdAt'>
   ): Promise<PersonalStamp>;
   createCoopCard(card: Omit<CoopCard, 'id' | 'stamps'>): Promise<CoopCard>;
+  deleteCoopCard(cardId: string): Promise<void>;
   addCoopStamp(
     cardId: string,
     stamp: Omit<CoopCard['stamps'][0], 'id'>
@@ -47,6 +49,7 @@ export interface IDataRepository {
   createMilestone(
     milestone: Omit<Milestone, 'id' | 'createdAt'>
   ): Promise<Milestone>;
+  deleteMilestone(milestoneId: string): Promise<void>;
   claimMilestoneReward(
     milestoneId: string,
     holderRole: RoleId

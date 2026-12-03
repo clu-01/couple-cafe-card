@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, Gift, Plus, X } from 'lucide-react';
+import { Award, Gift, Plus, Trash2, X } from 'lucide-react';
 import type { CoopCard, CoopStamp, Profile, RoleId, StampIconId } from '../types';
 import { StampIcon } from './StampIcon';
 import { StampModal } from './StampModal';
@@ -9,6 +9,7 @@ interface CoopCardListProps {
   profiles: Record<RoleId, Profile>;
   coopCards: CoopCard[];
   onCreateCard: (card: Omit<CoopCard, 'id' | 'stamps'>) => Promise<CoopCard>;
+  onDeleteCard: (cardId: string) => Promise<void>;
   onAddStamp: (
     cardId: string,
     stamp: Omit<CoopStamp, 'id'>
@@ -27,10 +28,12 @@ export const CoopCardList: React.FC<CoopCardListProps> = ({
   profiles,
   coopCards,
   onCreateCard,
+  onDeleteCard,
   onAddStamp,
 }) => {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [stampingCard, setStampingCard] = useState<CoopCard | null>(null);
+  const [deletingCard, setDeletingCard] = useState<CoopCard | null>(null);
   const [viewingNote, setViewingNote] = useState<{
     card: CoopCard;
     stamp: CoopStamp;
@@ -103,6 +106,21 @@ export const CoopCardList: React.FC<CoopCardListProps> = ({
       </div>
 
       {/* Cards List */}
+      {coopCards.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] cardstock p-8 text-center space-y-3">
+          <p className="text-[13px] text-[var(--ink-secondary)]">
+            還沒有共同回憶主題卡，一起建立第一張專屬約會卡吧 ☕
+          </p>
+          <button
+            type="button"
+            onClick={() => setIsCreateOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--ink-primary)] text-[var(--bg-paper)] text-[12px] font-medium cursor-pointer"
+          >
+            <Plus size={14} />
+            新增第一張主題卡
+          </button>
+        </div>
+      ) : (
       <div className="space-y-4">
         {coopCards.map((card) => {
           const isCompleted = card.stamps.length >= card.totalSlots;
@@ -118,6 +136,19 @@ export const CoopCardList: React.FC<CoopCardListProps> = ({
                 className="absolute top-0 left-0 right-0 h-[3px]"
                 style={{ backgroundColor: card.accentColor }}
               />
+
+              {/* Delete button */}
+              {!isCompleted && (
+                <button
+                  type="button"
+                  onClick={() => setDeletingCard(card)}
+                  title="刪除此主題卡"
+                  aria-label="刪除此主題卡"
+                  className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-[var(--ink-secondary)]/60 hover:text-[var(--accent-terracotta)] hover:bg-[#FAF0E8] transition-colors cursor-pointer"
+                >
+                  <Trash2 size={14} />
+                </button>
+              )}
 
               {/* Completed Stamp Badge */}
               {isCompleted && (
@@ -244,10 +275,63 @@ export const CoopCardList: React.FC<CoopCardListProps> = ({
                   );
                 })}
               </div>
+              {isCompleted && (
+                <div className="mt-3 pt-2.5 border-t border-dashed border-[var(--border-subtle)] flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setDeletingCard(card)}
+                    className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-secondary)]/75 hover:text-[var(--accent-terracotta)] cursor-pointer"
+                  >
+                    <Trash2 size={11} />
+                    刪除卡片
+                  </button>
+                </div>
+              )}
             </article>
           );
         })}
       </div>
+      )}
+
+      {/* Delete Coop Card Confirmation Modal */}
+      {deletingCard && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(58,43,33,0.45)] backdrop-blur-[2px] p-4"
+          onClick={() => setDeletingCard(null)}
+        >
+          <div
+            className="animate-modal-in w-full max-w-[330px] rounded-2xl cardstock border border-[var(--border-subtle)] p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="font-serif-tc text-[16px] font-semibold text-[var(--ink-primary)]">
+              確定刪除這張共同主題卡？
+            </h3>
+            <p className="text-[12px] text-[var(--ink-secondary)] mt-2 leading-relaxed">
+              將移除「<strong className="text-[var(--ink-primary)]">{deletingCard.title}</strong>」與卡上的共同印章紀錄。
+            </p>
+            <div className="flex justify-end gap-2 mt-5">
+              <button
+                type="button"
+                onClick={() => setDeletingCard(null)}
+                className="px-4 py-2 rounded-xl text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--bg-desk)] cursor-pointer"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const id = deletingCard.id;
+                  setDeletingCard(null);
+                  await onDeleteCard(id);
+                }}
+                className="px-4 py-2 rounded-xl text-[13px] font-medium bg-[var(--accent-terracotta)] text-white hover:opacity-90 cursor-pointer"
+              >
+                確認刪除
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Create New Coop Card Modal */}
       {isCreateOpen && (

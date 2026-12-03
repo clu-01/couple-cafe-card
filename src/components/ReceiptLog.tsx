@@ -157,11 +157,11 @@ export const ReceiptLog: React.FC<ReceiptLogProps> = ({
         <div className="receipt-serrated-bottom" />
       </div>
 
-      {/* Phase 1 Demo Reset Utility */}
+      {/* Reset Utility */}
       <div className="flex justify-center pt-1">
         {confirmReset ? (
           <div className="inline-flex items-center gap-2 rounded-xl bg-[#FAF6EE] border border-[var(--border-subtle)] px-3 py-1.5 text-[11px]">
-            <span className="text-[var(--ink-secondary)]">確定重設回初始範例資料？</span>
+            <span className="text-[var(--ink-secondary)]">確定清空目前卡冊並重設為空白？</span>
             <button
               type="button"
               onClick={async () => {
@@ -170,7 +170,7 @@ export const ReceiptLog: React.FC<ReceiptLogProps> = ({
               }}
               className="font-medium text-[var(--accent-terracotta)] hover:underline cursor-pointer"
             >
-              確定重設
+              確定清空
             </button>
             <button
               type="button"
@@ -187,7 +187,7 @@ export const ReceiptLog: React.FC<ReceiptLogProps> = ({
             className="inline-flex items-center gap-1.5 text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
           >
             <RotateCcw size={12} />
-            重設 Phase 1 範例資料
+            清空並重設為空白卡冊
           </button>
         )}
       </div>

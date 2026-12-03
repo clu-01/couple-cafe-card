@@ -348,6 +348,7 @@ export const App: React.FC = () => {
                 onRenameCard={(cardId, title, subtitle, targetReward) =>
                   repository.renamePersonalCard(cardId, title, subtitle, targetReward)
                 }
+                onDeleteCard={(cardId) => repository.deletePersonalCard(cardId)}
                 onClaimCardReward={(cardId) =>
                   repository.claimPersonalCardReward(cardId)
                 }
@@ -365,6 +366,7 @@ export const App: React.FC = () => {
                 profiles={state.profiles}
                 coopCards={state.coopCards}
                 onCreateCard={(card) => repository.createCoopCard(card)}
+                onDeleteCard={(cardId) => repository.deleteCoopCard(cardId)}
                 onAddStamp={(cardId, stamp) => repository.addCoopStamp(cardId, stamp)}
               />
             )}
@@ -377,6 +379,7 @@ export const App: React.FC = () => {
                 milestones={state.milestones}
                 onUpdateStartDate={(date) => repository.updateCoupleStartDate(date)}
                 onCreateMilestone={(ms) => repository.createMilestone(ms)}
+                onDeleteMilestone={(msId) => repository.deleteMilestone(msId)}
                 onClaimReward={(msId, holder) =>
                   repository.claimMilestoneReward(msId, holder)
                 }

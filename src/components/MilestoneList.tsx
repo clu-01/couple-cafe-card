@@ -9,6 +9,7 @@ import {
   Plus,
   Sparkles,
   Ticket,
+  Trash2,
   X,
 } from 'lucide-react';
 import type { Milestone, MilestoneType, RoleId, Voucher } from '../types';
@@ -22,6 +23,7 @@ interface MilestoneListProps {
   onCreateMilestone: (
     milestone: Omit<Milestone, 'id' | 'createdAt'>
   ) => Promise<Milestone>;
+  onDeleteMilestone: (milestoneId: string) => Promise<void>;
   onClaimReward: (milestoneId: string, holderRole: RoleId) => Promise<Voucher>;
   onGoToVouchers: () => void;
 }
@@ -58,30 +60,33 @@ export function isMilestoneUnlocked(
 
 export const MilestoneList: React.FC<MilestoneListProps> = ({
   currentRole,
-  coupleStartDate = '2025-11-15',
+  coupleStartDate,
   completedCardsCount,
   milestones,
   onUpdateStartDate,
   onCreateMilestone,
+  onDeleteMilestone,
   onClaimReward,
   onGoToVouchers,
 }) => {
   const [filter, setFilter] = useState<'all' | MilestoneType>('all');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isEditingStartDate, setIsEditingStartDate] = useState(false);
-  const [draftStartDate, setDraftStartDate] = useState(coupleStartDate);
+  const [draftStartDate, setDraftStartDate] = useState(coupleStartDate || '');
+  const [deletingMilestone, setDeletingMilestone] = useState<Milestone | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Create Milestone Form State
   const [mType, setMType] = useState<MilestoneType>('anniversary');
   const [mTitle, setMTitle] = useState('');
-  const [mTargetDate, setMTargetDate] = useState('2027-02-14');
+  const [mTargetDate, setMTargetDate] = useState('');
   const [mTargetCount, setMTargetCount] = useState<number>(3);
   const [mRewardTitle, setMRewardTitle] = useState('');
   const [mRewardDesc, setMRewardDesc] = useState('');
 
   const today = useMemo(() => getTodayDateOnly(), []);
   const daysTogether = useMemo(() => {
+    if (!coupleStartDate) return null;
     const start = parseDateOnly(coupleStartDate);
     return Math.max(1, daysBetween(start, today) + 1);
   }, [coupleStartDate, today]);
@@ -166,17 +171,23 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
             <p className="font-mono-num text-[10px] tracking-[0.2em] uppercase text-[var(--accent-gold)] font-semibold">
               OUR MILESTONES
             </p>
-            <div className="flex items-baseline gap-1.5 mt-1">
-              <span className="font-serif-tc text-[14px] text-[var(--ink-secondary)]">
-                在一起第
-              </span>
-              <span className="font-mono-num text-[26px] font-bold text-[var(--ink-primary)] leading-none">
-                {daysTogether}
-              </span>
-              <span className="font-serif-tc text-[14px] text-[var(--ink-secondary)]">
-                天
-              </span>
-            </div>
+            {daysTogether !== null ? (
+              <div className="flex items-baseline gap-1.5 mt-1">
+                <span className="font-serif-tc text-[14px] text-[var(--ink-secondary)]">
+                  在一起第
+                </span>
+                <span className="font-mono-num text-[26px] font-bold text-[var(--ink-primary)] leading-none">
+                  {daysTogether}
+                </span>
+                <span className="font-serif-tc text-[14px] text-[var(--ink-secondary)]">
+                  天
+                </span>
+              </div>
+            ) : (
+              <p className="font-serif-tc text-[15px] font-semibold text-[var(--ink-primary)] mt-1.5">
+                尚未設定紀念日起始日
+              </p>
+            )}
 
             {isEditingStartDate ? (
               <form
@@ -185,6 +196,7 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
               >
                 <input
                   type="date"
+                  required
                   value={draftStartDate}
                   onChange={(e) => setDraftStartDate(e.target.value)}
                   className="font-mono-num text-[11px] rounded-lg border border-[var(--border-subtle)] bg-[#FFFDF8] px-2 py-1 text-[var(--ink-primary)]"
@@ -209,12 +221,14 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  setDraftStartDate(coupleStartDate);
+                  setDraftStartDate(coupleStartDate || '');
                   setIsEditingStartDate(true);
                 }}
                 className="mt-1 inline-flex items-center gap-1 font-mono-num text-[11px] text-[var(--ink-secondary)] hover:text-[var(--accent-terracotta)] cursor-pointer"
               >
-                <span>Since {coupleStartDate}</span>
+                <span>
+                  {coupleStartDate ? `Since ${coupleStartDate}` : '點此設定紀念日起始日'}
+                </span>
                 <PenLine size={10} />
               </button>
             )}
@@ -293,6 +307,21 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
       </div>
 
       {/* Milestone Cards List */}
+      {filteredMilestones.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] cardstock p-8 text-center space-y-3">
+          <p className="text-[13px] text-[var(--ink-secondary)]">
+            還沒有建立專屬里程碑，來設定紀念日或集卡目標吧 ✨
+          </p>
+          <button
+            type="button"
+            onClick={() => setIsCreateOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent-gold)] text-white text-[12px] font-medium cursor-pointer"
+          >
+            <Plus size={14} />
+            建立第一個里程碑
+          </button>
+        </div>
+      ) : (
       <div className="space-y-3.5">
         {filteredMilestones.map((m) => {
           const unlocked = isMilestoneUnlocked(m, completedCardsCount);
@@ -324,6 +353,18 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
                   : 'border-[var(--border-subtle)]'
               }`}
             >
+              {/* Delete button */}
+              {!isClaimed && (
+                <button
+                  type="button"
+                  onClick={() => setDeletingMilestone(m)}
+                  title="刪除此里程碑"
+                  aria-label="刪除此里程碑"
+                  className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-[var(--ink-secondary)]/60 hover:text-[var(--accent-terracotta)] hover:bg-[#FAF0E8] transition-colors cursor-pointer"
+                >
+                  <Trash2 size={14} />
+                </button>
+              )}
               {/* Claimed Stamp */}
               {isClaimed && (
                 <div className="pointer-events-none absolute top-3.5 right-3.5 border-2 border-[var(--accent-gold)] text-[var(--accent-gold)] bg-[#FCF8EF]/95 px-2 py-0.5 rounded-md font-serif-tc text-[10px] font-bold tracking-widest rotate-[-10deg]">
@@ -430,6 +471,48 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
           );
         })}
       </div>
+      )}
+
+      {/* Delete Milestone Confirmation Modal */}
+      {deletingMilestone && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(58,43,33,0.45)] backdrop-blur-[2px] p-4"
+          onClick={() => setDeletingMilestone(null)}
+        >
+          <div
+            className="animate-modal-in w-full max-w-[330px] rounded-2xl cardstock border border-[var(--border-subtle)] p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="font-serif-tc text-[16px] font-semibold text-[var(--ink-primary)]">
+              確定刪除這個里程碑？
+            </h3>
+            <p className="text-[12px] text-[var(--ink-secondary)] mt-2 leading-relaxed">
+              將刪除「<strong className="text-[var(--ink-primary)]">{deletingMilestone.title}</strong>」。
+            </p>
+            <div className="flex justify-end gap-2 mt-5">
+              <button
+                type="button"
+                onClick={() => setDeletingMilestone(null)}
+                className="px-4 py-2 rounded-xl text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--bg-desk)] cursor-pointer"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const id = deletingMilestone.id;
+                  setDeletingMilestone(null);
+                  await onDeleteMilestone(id);
+                  showToast('已刪除里程碑');
+                }}
+                className="px-4 py-2 rounded-xl text-[13px] font-medium bg-[var(--accent-terracotta)] text-white hover:opacity-90 cursor-pointer"
+              >
+                確認刪除
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Create New Milestone Modal */}
       {isCreateOpen && (

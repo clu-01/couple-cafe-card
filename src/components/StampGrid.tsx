@@ -8,6 +8,7 @@ import {
   Sparkles,
   Stamp,
   Ticket,
+  Trash2,
   X,
 } from 'lucide-react';
 import type {
@@ -34,6 +35,7 @@ interface StampGridProps {
     subtitle?: string,
     targetReward?: string
   ) => Promise<void>;
+  onDeleteCard: (cardId: string) => Promise<void>;
   onClaimCardReward: (cardId: string) => Promise<Voucher>;
   onGoToMyVouchers: () => void;
   onAddStamp: (payload: {
@@ -63,6 +65,7 @@ export const StampGrid: React.FC<StampGridProps> = ({
   personalStamps,
   onCreateCard,
   onRenameCard,
+  onDeleteCard,
   onClaimCardReward,
   onGoToMyVouchers,
   onAddStamp,
@@ -84,11 +87,12 @@ export const StampGrid: React.FC<StampGridProps> = ({
   const [newTotalSlots, setNewTotalSlots] = useState<number>(10);
   const [newAccentColor, setNewAccentColor] = useState<string>('#B36243');
 
-  // Rename card modal state
+  // Rename / Delete card modal state
   const [renamingCard, setRenamingCard] = useState<PersonalCard | null>(null);
   const [renameTitle, setRenameTitle] = useState('');
   const [renameSubtitle, setRenameSubtitle] = useState('');
   const [renameTargetReward, setRenameTargetReward] = useState('');
+  const [deletingCard, setDeletingCard] = useState<PersonalCard | null>(null);
 
   const ownerRole: RoleId = viewMode === 'mine' ? currentRole : partnerRole;
   const ownerProfile = profiles[ownerRole];
@@ -343,8 +347,19 @@ export const StampGrid: React.FC<StampGridProps> = ({
             </div>
           )}
 
-          {/* Card Header with Editable Card Title */}
-          <div className="pb-3 mb-3.5 border-b border-dashed border-[var(--border-subtle)] pr-12">
+          {/* Card Header with Editable Card Title & Delete Button */}
+          <div className="pb-3 mb-3.5 border-b border-dashed border-[var(--border-subtle)] pr-14">
+            {!isCompleted && (
+              <button
+                type="button"
+                onClick={() => setDeletingCard(activeCard)}
+                title="刪除此集點卡"
+                aria-label="刪除此集點卡"
+                className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-[var(--ink-secondary)]/60 hover:text-[var(--accent-terracotta)] hover:bg-[#FAF0E8] transition-colors cursor-pointer"
+              >
+                <Trash2 size={14} />
+              </button>
+            )}
             <div className="flex items-center flex-wrap gap-1.5">
               <span
                 className={`inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded ${
@@ -517,11 +532,14 @@ export const StampGrid: React.FC<StampGridProps> = ({
             <span className="font-mono-num">
               PROGRESS: {activeCardStamps.length} / {activeCard.totalSlots}
             </span>
-            <span>
-              {isCompleted
-                ? '此集點卡已圓滿達成 ✨'
-                : '點擊標題旁 ✎ 可修改名稱或獎勵'}
-            </span>
+            <button
+              type="button"
+              onClick={() => setDeletingCard(activeCard)}
+              className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-secondary)]/75 hover:text-[var(--accent-terracotta)] cursor-pointer"
+            >
+              <Trash2 size={11} />
+              刪除卡片
+            </button>
           </div>
         </section>
       ) : (
@@ -889,6 +907,48 @@ export const StampGrid: React.FC<StampGridProps> = ({
           onClose={() => setIsStampModalOpen(false)}
           onConfirm={handleConfirmStamp}
         />
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deletingCard && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(58,43,33,0.45)] backdrop-blur-[2px] p-4"
+          onClick={() => setDeletingCard(null)}
+        >
+          <div
+            className="animate-modal-in w-full max-w-[330px] rounded-2xl cardstock border border-[var(--border-subtle)] p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="font-serif-tc text-[16px] font-semibold text-[var(--ink-primary)]">
+              確定刪除這張集點卡？
+            </h3>
+            <p className="text-[12px] text-[var(--ink-secondary)] mt-2 leading-relaxed">
+              將刪除「<strong className="text-[var(--ink-primary)]">{deletingCard.title}</strong>」與這張卡上的印章紀錄（已累積的點數餘額不會受影響）。
+            </p>
+            <div className="flex justify-end gap-2 mt-5">
+              <button
+                type="button"
+                onClick={() => setDeletingCard(null)}
+                className="px-4 py-2 rounded-xl text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--bg-desk)] cursor-pointer"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const id = deletingCard.id;
+                  setDeletingCard(null);
+                  await onDeleteCard(id);
+                  setSelectedCardId(null);
+                  showToast('已刪除集點卡');
+                }}
+                className="px-4 py-2 rounded-xl text-[13px] font-medium bg-[var(--accent-terracotta)] text-white hover:opacity-90 cursor-pointer"
+              >
+                確認刪除
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* View note card modal */}

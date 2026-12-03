@@ -193,6 +193,13 @@ export class SupabaseRepository implements IDataRepository {
     await this.persist(next);
   }
 
+  async deletePersonalCard(cardId: string): Promise<void> {
+    const next = structuredClone(this.state);
+    next.personalCards = next.personalCards.filter((c) => c.id !== cardId);
+    next.personalStamps = next.personalStamps.filter((s) => s.cardId !== cardId);
+    await this.persist(next);
+  }
+
   async claimPersonalCardReward(cardId: string): Promise<Voucher> {
     const now = new Date().toISOString();
     const next = structuredClone(this.state);
@@ -312,6 +319,12 @@ export class SupabaseRepository implements IDataRepository {
     next.coopCards.unshift(newCard);
     await this.persist(next);
     return newCard;
+  }
+
+  async deleteCoopCard(cardId: string): Promise<void> {
+    const next = structuredClone(this.state);
+    next.coopCards = next.coopCards.filter((c) => c.id !== cardId);
+    await this.persist(next);
   }
 
   async addCoopStamp(
@@ -480,6 +493,12 @@ export class SupabaseRepository implements IDataRepository {
     next.milestones.unshift(newMilestone);
     await this.persist(next);
     return newMilestone;
+  }
+
+  async deleteMilestone(milestoneId: string): Promise<void> {
+    const next = structuredClone(this.state);
+    next.milestones = next.milestones.filter((m) => m.id !== milestoneId);
+    await this.persist(next);
   }
 
   async claimMilestoneReward(

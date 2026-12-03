@@ -18,58 +18,17 @@ export function generateId(prefix: string): string {
     .slice(2, 7)}`;
 }
 
-function createDefaultMilestones(): Milestone[] {
-  return [
-    {
-      id: 'ms_1',
-      type: 'completed_cards',
-      title: '累計集滿 1 張集點卡',
-      targetCount: 1,
-      rewardTitle: '雙人精品咖啡下午茶約會',
-      rewardDescription: '找一間收藏已久的預約制咖啡廳，不限預算點滿甜點與手沖。',
-      createdAt: '2026-11-01T10:00:00.000Z',
-    },
-    {
-      id: 'ms_2',
-      type: 'anniversary',
-      title: '交往滿一週年紀念日',
-      targetDate: '2026-11-15',
-      rewardTitle: '預約制燭光晚餐＋手寫紀念信',
-      rewardDescription: '一起好好打扮赴約，交換一封給彼此的手寫卡片。',
-      createdAt: '2026-11-01T10:05:00.000Z',
-    },
-    {
-      id: 'ms_3',
-      type: 'completed_cards',
-      title: '累計集滿 3 張集點卡',
-      targetCount: 3,
-      rewardTitle: '週末兩天一夜秘境小旅行',
-      rewardDescription: '安排一趟遠離城市的慢步調溫泉或海邊小旅行。',
-      createdAt: '2026-11-01T10:10:00.000Z',
-    },
-    {
-      id: 'ms_4',
-      type: 'anniversary',
-      title: '跨年倒數特別之夜',
-      targetDate: '2026-12-31',
-      rewardTitle: '深夜微醺紅酒與手作起司盤',
-      rewardDescription: '在家點起香氛蠟燭，配著黑膠與熱紅酒迎接新的一年。',
-      createdAt: '2026-11-01T10:15:00.000Z',
-    },
-  ];
-}
-
 export function createSeedState(): AppState {
   return {
     cafeName: 'Maison de Nous',
-    coupleStartDate: '2025-11-15',
+    coupleStartDate: undefined,
     profiles: {
       A: {
         id: 'A',
         name: 'A',
         nickname: '角色 A',
         avatarColor: '#B36243',
-        points: 6,
+        points: 0,
         pin: '1111',
       },
       B: {
@@ -77,401 +36,18 @@ export function createSeedState(): AppState {
         name: 'B',
         nickname: '角色 B',
         avatarColor: '#637462',
-        points: 8,
+        points: 0,
         pin: '2222',
       },
     },
-    personalCards: [
-      {
-        id: 'pc_a_default',
-        ownerRole: 'A',
-        cardType: 'daily',
-        title: '日常感謝集點卡',
-        subtitle: '記下生活裡每一個被你照顧到的暖心瞬間',
-        totalSlots: 10,
-        accentColor: '#B36243',
-        createdAt: '2026-11-20T08:00:00.000Z',
-      },
-      {
-        id: 'pc_a_event_1',
-        ownerRole: 'A',
-        cardType: 'reward',
-        title: '週末晨跑 5 次挑戰',
-        targetReward: '一起去吃預約制早午餐 🥐',
-        totalSlots: 5,
-        accentColor: '#BA8E5B',
-        createdAt: '2026-11-24T08:00:00.000Z',
-      },
-      {
-        id: 'pc_b_default',
-        ownerRole: 'B',
-        cardType: 'daily',
-        title: '日常感謝集點卡',
-        subtitle: '謝謝你總是把平凡的日子過得很有儀式感',
-        totalSlots: 10,
-        accentColor: '#637462',
-        createdAt: '2026-11-20T08:00:00.000Z',
-      },
-      {
-        id: 'pc_b_event_1',
-        ownerRole: 'B',
-        cardType: 'reward',
-        title: '12 點前早睡 5 次任務',
-        targetReward: '送一束你最愛的小蒼蘭 💐',
-        totalSlots: 5,
-        accentColor: '#B85D6F',
-        createdAt: '2026-11-25T22:00:00.000Z',
-      },
-    ],
-    personalStamps: [
-      {
-        id: 'ps_1',
-        cardId: 'pc_a_default',
-        fromRole: 'B',
-        toRole: 'A',
-        stampIcon: 'coffee',
-        rotation: -5,
-        note: '今天早起幫我手沖耶加雪菲，香氣超療癒 ☕',
-        date: '2026-11-22',
-        createdAt: '2026-11-22T08:30:00.000Z',
-      },
-      {
-        id: 'ps_2',
-        cardId: 'pc_a_default',
-        fromRole: 'B',
-        toRole: 'A',
-        stampIcon: 'croissant',
-        rotation: 4,
-        note: '下班繞路買了我最愛的鹽可頌，暖心！',
-        date: '2026-11-25',
-        createdAt: '2026-11-25T19:15:00.000Z',
-      },
-      {
-        id: 'ps_3',
-        cardId: 'pc_a_default',
-        fromRole: 'B',
-        toRole: 'A',
-        stampIcon: 'heart',
-        rotation: -3,
-        note: '陪我慢慢走回家，還聽我碎念一整路',
-        date: '2026-11-28',
-        createdAt: '2026-11-28T21:40:00.000Z',
-      },
-      {
-        id: 'ps_4',
-        cardId: 'pc_a_default',
-        fromRole: 'B',
-        toRole: 'A',
-        stampIcon: 'sparkles',
-        rotation: 6,
-        note: '主動把廚房收拾得亮晶晶的 ✨',
-        date: '2026-12-01',
-        createdAt: '2026-12-01T22:10:00.000Z',
-      },
-      {
-        id: 'ps_5',
-        cardId: 'pc_b_default',
-        fromRole: 'A',
-        toRole: 'B',
-        stampIcon: 'cake',
-        rotation: -6,
-        note: '加班回家竟然有你烤好的巴斯克起司蛋糕！',
-        date: '2026-11-23',
-        createdAt: '2026-11-23T20:20:00.000Z',
-      },
-      {
-        id: 'ps_6',
-        cardId: 'pc_b_default',
-        fromRole: 'A',
-        toRole: 'B',
-        stampIcon: 'heart',
-        rotation: 5,
-        note: '幫我挑的羊毛圍巾超保暖，今天戴出門被誇了',
-        date: '2026-11-26',
-        createdAt: '2026-11-26T12:05:00.000Z',
-      },
-      {
-        id: 'ps_7',
-        cardId: 'pc_b_default',
-        fromRole: 'A',
-        toRole: 'B',
-        stampIcon: 'star',
-        rotation: -2,
-        note: '週末行程排得超順，完全不用動腦太幸福',
-        date: '2026-11-29',
-        createdAt: '2026-11-29T17:45:00.000Z',
-      },
-      {
-        id: 'ps_8',
-        cardId: 'pc_b_default',
-        fromRole: 'A',
-        toRole: 'B',
-        stampIcon: 'flower',
-        rotation: 7,
-        note: '桌上換了新的小雛菊，回家心情瞬間變好',
-        date: '2026-12-02',
-        createdAt: '2026-12-02T18:30:00.000Z',
-      },
-      {
-        id: 'ps_9',
-        cardId: 'pc_b_event_1',
-        fromRole: 'A',
-        toRole: 'B',
-        stampIcon: 'sparkles',
-        rotation: -4,
-        note: '11:45 乖乖放下手機關燈睡覺，棒！',
-        date: '2026-11-30',
-        createdAt: '2026-11-30T23:45:00.000Z',
-      },
-      {
-        id: 'ps_10',
-        cardId: 'pc_a_event_1',
-        fromRole: 'B',
-        toRole: 'A',
-        stampIcon: 'star',
-        rotation: 3,
-        note: '週六早上七點真的出門跑完 5K！',
-        date: '2026-11-29',
-        createdAt: '2026-11-29T08:10:00.000Z',
-      },
-    ],
-    coopCards: [
-      {
-        id: 'coop_1',
-        title: '探訪 10 間巷弄咖啡廳',
-        targetReward: '週末安排一趟秘境溫泉小旅行 ♨️',
-        totalSlots: 10,
-        accentColor: '#B86B4B',
-        stamps: [
-          {
-            id: 'cs_1',
-            addedBy: 'A',
-            stampIcon: 'coffee',
-            rotation: -4,
-            note: '大稻埕老宅二樓，窗邊陽光配肉桂捲',
-            date: '2026-11-08',
-          },
-          {
-            id: 'cs_2',
-            addedBy: 'B',
-            stampIcon: 'cake',
-            rotation: 5,
-            note: '民生社區安靜的自家烘焙，布丁微苦超好吃',
-            date: '2026-11-15',
-          },
-          {
-            id: 'cs_3',
-            addedBy: 'A',
-            stampIcon: 'croissant',
-            rotation: -7,
-            note: '下雨天躲進永康街小店，點了兩杯熱拿鐵',
-            date: '2026-11-24',
-          },
-          {
-            id: 'cs_4',
-            addedBy: 'B',
-            stampIcon: 'sparkles',
-            rotation: 3,
-            note: '赤峰街黑膠咖啡館，一起挑了一張爵士唱片',
-            date: '2026-12-01',
-          },
-        ],
-      },
-      {
-        id: 'coop_2',
-        title: '一起下廚 5 次',
-        targetReward: '買一瓶想喝很久的自然酒開瓶慶祝 🍷',
-        totalSlots: 5,
-        accentColor: '#6E7F6E',
-        stamps: [
-          {
-            id: 'cs_5',
-            addedBy: 'B',
-            stampIcon: 'heart',
-            rotation: -5,
-            note: '番茄燉牛肉，兩人切洋蔥切到流眼淚',
-            date: '2026-11-10',
-          },
-          {
-            id: 'cs_6',
-            addedBy: 'A',
-            stampIcon: 'star',
-            rotation: 4,
-            note: '明太子奶油義大利麵，大成功！',
-            date: '2026-11-17',
-          },
-          {
-            id: 'cs_7',
-            addedBy: 'B',
-            stampIcon: 'sparkles',
-            rotation: -2,
-            note: '日式漢堡排配溫泉蛋，超下飯',
-            date: '2026-11-22',
-          },
-          {
-            id: 'cs_8',
-            addedBy: 'A',
-            stampIcon: 'heart',
-            rotation: 6,
-            note: '周末早午餐：酸種麵包配滑蛋酪梨',
-            date: '2026-11-27',
-          },
-          {
-            id: 'cs_9',
-            addedBy: 'B',
-            stampIcon: 'cake',
-            rotation: -4,
-            note: '蒜香白酒蛤蜊麵，完美達成第 5 次！',
-            date: '2026-12-02',
-          },
-        ],
-        completedAt: '2026-12-02T19:30:00.000Z',
-      },
-    ],
-    milestones: createDefaultMilestones(),
-    rewards: [
-      {
-        id: 'rw_1',
-        providerRole: 'B',
-        title: '肩頸舒壓按摩 20 分鐘',
-        description: '搭配精油與輕音樂，全程不滑手機專心按滿。',
-        cost: 3,
-        active: true,
-      },
-      {
-        id: 'rw_2',
-        providerRole: 'B',
-        title: '客製甜點許願券',
-        description: '指定一款想吃的烘焙點心（提拉米蘇／司康／巴斯克），週末親手做給你。',
-        cost: 5,
-        active: true,
-      },
-      {
-        id: 'rw_3',
-        providerRole: 'B',
-        title: '電影之夜選片特權',
-        description: '無條件配合你的片單，並負責準備爆米花與熱飲。',
-        cost: 2,
-        active: true,
-      },
-      {
-        id: 'rw_4',
-        providerRole: 'A',
-        title: '週末早晨手沖咖啡送到床邊',
-        description: '現磨淺焙豆手沖，附溫熱鮮奶與烤吐司。',
-        cost: 2,
-        active: true,
-      },
-      {
-        id: 'rw_5',
-        providerRole: 'A',
-        title: '專屬司機半日接送',
-        description: '逛街採買、看展或去海邊，全程專車接送＋提戰利品。',
-        cost: 4,
-        active: true,
-      },
-      {
-        id: 'rw_6',
-        providerRole: 'A',
-        title: '全包一週洗碗與倒垃圾',
-        description: '連續七天廚房收尾交給我，你只需要沙發放空。',
-        cost: 6,
-        active: true,
-      },
-    ],
-    vouchers: [
-      {
-        id: 'vc_1',
-        code: 'NO-2026-001',
-        rewardTitle: '肩頸舒壓按摩 20 分鐘',
-        providerRole: 'B',
-        holderRole: 'A',
-        cost: 3,
-        status: 'active',
-        createdAt: '2026-11-30T14:20:00.000Z',
-      },
-      {
-        id: 'vc_2',
-        code: 'NO-2026-002',
-        rewardTitle: '週末早晨手沖咖啡送到床邊',
-        providerRole: 'A',
-        holderRole: 'B',
-        cost: 2,
-        status: 'pending_redeem',
-        createdAt: '2026-12-01T10:15:00.000Z',
-      },
-      {
-        id: 'vc_3',
-        code: 'NO-2026-003',
-        rewardTitle: '電影之夜選片特權',
-        providerRole: 'B',
-        holderRole: 'A',
-        cost: 2,
-        status: 'used',
-        createdAt: '2026-11-20T16:00:00.000Z',
-        usedAt: '2026-11-24T21:10:00.000Z',
-      },
-    ],
-    receipts: [
-      {
-        id: 'rc_1',
-        category: 'coop_stamp',
-        actorRole: 'B',
-        title: '共同冊集滿解鎖：一起下廚 5 次',
-        detail: '蒜香白酒蛤蜊麵，完美達成第 5 次！',
-        createdAt: '2026-12-02T19:30:00.000Z',
-      },
-      {
-        id: 'rc_2',
-        category: 'personal_stamp',
-        actorRole: 'A',
-        targetRole: 'B',
-        title: 'A 蓋章送給 B',
-        detail: '桌上換了新的小雛菊，回家心情瞬間變好',
-        pointsDelta: 1,
-        createdAt: '2026-12-02T18:30:00.000Z',
-      },
-      {
-        id: 'rc_3',
-        category: 'personal_stamp',
-        actorRole: 'B',
-        targetRole: 'A',
-        title: 'B 蓋章送給 A',
-        detail: '主動把廚房收拾得亮晶晶的 ✨',
-        pointsDelta: 1,
-        createdAt: '2026-12-01T22:10:00.000Z',
-      },
-      {
-        id: 'rc_4',
-        category: 'redeem',
-        actorRole: 'B',
-        targetRole: 'A',
-        title: 'B 兌換「週末早晨手沖咖啡送到床邊」',
-        detail: '票券編號 NO-2026-002',
-        pointsDelta: -2,
-        createdAt: '2026-12-01T10:15:00.000Z',
-      },
-      {
-        id: 'rc_5',
-        category: 'redeem',
-        actorRole: 'A',
-        targetRole: 'B',
-        title: 'A 兌換「肩頸舒壓按摩 20 分鐘」',
-        detail: '票券編號 NO-2026-001',
-        pointsDelta: -3,
-        createdAt: '2026-11-30T14:20:00.000Z',
-      },
-      {
-        id: 'rc_6',
-        category: 'voucher_used',
-        actorRole: 'B',
-        targetRole: 'A',
-        title: 'B 核銷「電影之夜選片特權」',
-        detail: '票券編號 NO-2026-003 已蓋上 USED 章',
-        createdAt: '2026-11-24T21:10:00.000Z',
-      },
-    ],
-    voucherSequence: 3,
+    personalCards: [],
+    personalStamps: [],
+    coopCards: [],
+    milestones: [],
+    rewards: [],
+    vouchers: [],
+    receipts: [],
+    voucherSequence: 0,
   };
 }
 
@@ -479,34 +55,8 @@ export function migrateState(raw: AppState): { state: AppState; migrated: boolea
   const parsed = structuredClone(raw);
   let migrated = false;
 
-  if (!Array.isArray(parsed.personalCards) || parsed.personalCards.length === 0) {
-    const now = new Date().toISOString();
-    parsed.personalCards = [
-      {
-        id: 'pc_a_default',
-        ownerRole: 'A',
-        cardType: 'daily',
-        title: '日常感謝集點卡',
-        subtitle: '記下生活裡每一個被你照顧到的暖心瞬間',
-        totalSlots: 10,
-        accentColor: parsed.profiles.A.avatarColor || '#B36243',
-        createdAt: now,
-      },
-      {
-        id: 'pc_b_default',
-        ownerRole: 'B',
-        cardType: 'daily',
-        title: '日常感謝集點卡',
-        subtitle: '謝謝你總是把平凡的日子過得很有儀式感',
-        totalSlots: 10,
-        accentColor: parsed.profiles.B.avatarColor || '#637462',
-        createdAt: now,
-      },
-    ];
-    parsed.personalStamps = parsed.personalStamps.map((s) => ({
-      ...s,
-      cardId: s.cardId || (s.toRole === 'A' ? 'pc_a_default' : 'pc_b_default'),
-    }));
+  if (!Array.isArray(parsed.personalCards)) {
+    parsed.personalCards = [];
     migrated = true;
   } else {
     parsed.personalCards = parsed.personalCards.map((c) => {
@@ -518,9 +68,33 @@ export function migrateState(raw: AppState): { state: AppState; migrated: boolea
     });
   }
 
+  if (!Array.isArray(parsed.personalStamps)) {
+    parsed.personalStamps = [];
+    migrated = true;
+  }
+
+  if (!Array.isArray(parsed.coopCards)) {
+    parsed.coopCards = [];
+    migrated = true;
+  }
+
   if (!Array.isArray(parsed.milestones)) {
-    parsed.milestones = createDefaultMilestones();
-    parsed.coupleStartDate = parsed.coupleStartDate || '2025-11-15';
+    parsed.milestones = [];
+    migrated = true;
+  }
+
+  if (!Array.isArray(parsed.rewards)) {
+    parsed.rewards = [];
+    migrated = true;
+  }
+
+  if (!Array.isArray(parsed.vouchers)) {
+    parsed.vouchers = [];
+    migrated = true;
+  }
+
+  if (!Array.isArray(parsed.receipts)) {
+    parsed.receipts = [];
     migrated = true;
   }
 
@@ -625,6 +199,13 @@ class LocalStorageRepository implements IDataRepository {
     if (targetReward !== undefined) {
       card.targetReward = targetReward.trim() || undefined;
     }
+    this.saveToStorage(next);
+  }
+
+  async deletePersonalCard(cardId: string): Promise<void> {
+    const next = structuredClone(this.state);
+    next.personalCards = next.personalCards.filter((c) => c.id !== cardId);
+    next.personalStamps = next.personalStamps.filter((s) => s.cardId !== cardId);
     this.saveToStorage(next);
   }
 
@@ -745,6 +326,12 @@ class LocalStorageRepository implements IDataRepository {
     next.coopCards.unshift(newCard);
     this.saveToStorage(next);
     return newCard;
+  }
+
+  async deleteCoopCard(cardId: string): Promise<void> {
+    const next = structuredClone(this.state);
+    next.coopCards = next.coopCards.filter((c) => c.id !== cardId);
+    this.saveToStorage(next);
   }
 
   async addCoopStamp(
@@ -911,6 +498,12 @@ class LocalStorageRepository implements IDataRepository {
     next.milestones.unshift(newMilestone);
     this.saveToStorage(next);
     return newMilestone;
+  }
+
+  async deleteMilestone(milestoneId: string): Promise<void> {
+    const next = structuredClone(this.state);
+    next.milestones = next.milestones.filter((m) => m.id !== milestoneId);
+    this.saveToStorage(next);
   }
 
   async claimMilestoneReward(
